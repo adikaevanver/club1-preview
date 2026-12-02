@@ -283,6 +283,10 @@
     sub.style.top = (top + lh + H * .02) + 'px';
     var pt = top + lh + H * .015 + sub.offsetHeight + H * .03;
     plate.style.top = pt + 'px';
+    /* 02.12: те же места, что в scripts-sets.js lower() — иначе два скрипта спорят и блок прыгает вверх */
+    var pl = H - (plate.offsetHeight || 48) - (mob ? 34 : 44), st = pl - sub.offsetHeight - H * .035, lh2 = slogo.offsetHeight || lh, lt = Math.max(mob ? 70 : 80, st - H * .015 - lh2);
+    slogo.style.top = lt + 'px'; origin = [W / 2, lt + lh2 * .55];
+    sub.style.top = Math.max(st, lt + lh2 + H * .015) + 'px'; plate.style.top = pl + 'px';
     onScroll();
   }
   function layout(){
