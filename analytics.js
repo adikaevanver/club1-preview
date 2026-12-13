@@ -79,6 +79,8 @@
       goal('buy_click', { page: location.pathname, label: (a.textContent || '').trim().slice(0, 60) });
       return;
     }
+    /* «Выбрать дату» — переход к блоку дат (Кузнецов 12.12, п. 9) */
+    if (/#dates$/.test(href)) { goal('choose_date', { page: location.pathname }); return; }
     if (href.indexOf('tel:') === 0) goal('phone_click');
     else if (href.indexOf('mailto:') === 0) goal('email_click');
   }, true);
