@@ -51,7 +51,7 @@
     root.innerHTML='<p class="dnote">'+note+'</p><p class="dhint">'+hint+'</p><div class="drows">'+all.map(function(e,i){var d=new Date(e.date+'T00:00:00'),wd=d.getDay(),p=price(e);
       return '<a class="drow'+(i>=FOLD?' more':'')+'" href="'+e.buy+'" target="_blank" rel="noopener">'+
         '<span class="dd"><b>'+d.getDate()+'</b><i>'+M[d.getMonth()]+'</i></span>'+
-        '<span class="dw">'+D[wd]+(e.time?' · '+e.time:'')+'</span>'+
+        '<span class="dw">'+D[wd]+(e.time?' · '+e.time:'')+(e.star?'<em>'+e.star+'</em>':'')+'</span>'+   /* e.star — плашка даты из events.js (Кузнецов 12.12: звёздный вечер 28 и 30.12) */
         '<span class="dp"><svg class="chip" aria-hidden="true"><use href="#chip-'+CHIPC[i%CHIPC.length]+'"/></svg>от '+rub(p)+small(p)+'</span>'+
         '<span class="db">'+STAR+'Выбрать место</span></a>';}).join('')+'</div>'+
       (all.length>FOLD?'<div class="center"><button class="dmore" type="button">Показать все даты ('+all.length+')</button></div>':'');
